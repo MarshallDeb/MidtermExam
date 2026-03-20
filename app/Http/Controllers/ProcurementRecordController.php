@@ -13,9 +13,11 @@ class ProcurementRecordController extends Controller
      */
   public function index()
 {
+    $data = ProcurementRecord::all();
+    
     return Inertia::render('Welcome', [
-            'procurements' => ProcurementRecord::orderBy('procurement_date', 'desc')->get()
-        ]);
+        'procurements' => $data // This name MUST match the prop in Welcome.tsx
+    ]);
 }
     public function create()
     {
