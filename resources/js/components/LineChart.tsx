@@ -1,24 +1,49 @@
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+"use client";
 
-const data = [
-  { name: 'Week 1', price: 20, yield: 2400 },
-  { name: 'Week 2', price: 22, yield: 1398 },
-  { name: 'Week 3', price: 18, yield: 9800 },
-  { name: 'Week 4', price: 25, yield: 3908 },
-];
+import React from 'react';
+import {
+    LineChart,
+    Line,
+    XAxis,
+    YAxis,
+    CartesianGrid,
+    Tooltip,
+    ResponsiveContainer
+} from 'recharts';
 
-export default function LineChartComponent() {
-  return (
-    <ResponsiveContainer width="100%" height="100%">
-      <LineChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" vertical={false} />
-        <XAxis dataKey="name" />
-        <YAxis />
-        <Tooltip />
-        <Legend />
-        <Line type="monotone" dataKey="yield" stroke="#059669" strokeWidth={3} dot={{ r: 6 }} activeDot={{ r: 8 }} />
-        <Line type="monotone" dataKey="price" stroke="#fbbf24" strokeWidth={3} />
-      </LineChart>
-    </ResponsiveContainer>
-  );
+interface LineData {
+    month: string;
+    volume: number;
+}
+
+export default function LineChartComponent({ data }: { data: LineData[] }) {
+    return (
+        <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
+                <XAxis 
+                    dataKey="month" 
+                    axisLine={false} 
+                    tickLine={false} 
+                    tick={{ fill: '#64748b', fontSize: 12 }} 
+                />
+                <YAxis 
+                    axisLine={false} 
+                    tickLine={false} 
+                    tick={{ fill: '#64748b', fontSize: 12 }} 
+                />
+                <Tooltip 
+                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                />
+                <Line 
+                    type="monotone" 
+                    dataKey="volume" 
+                    stroke="#3b82f6" 
+                    strokeWidth={3} 
+                    dot={{ r: 4, fill: '#3b82f6' }}
+                    activeDot={{ r: 6 }} 
+                />
+            </LineChart>
+        </ResponsiveContainer>
+    );
 }
